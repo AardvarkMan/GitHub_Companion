@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\GitHubCompanion\DemoServer.cs" Link="DemoServer.cs" />
+    <Compile Include="..\GitHubCompanion\CharacterPreference.cs" Link="CharacterPreference.cs" />
+    <Compile Include="..\GitHubCompanion\MonitoringState.cs" Link="MonitoringState.cs" />
+    <Compile Include="..\GitHubCompanion\MonitorListener.cs" Link="MonitorListener.cs" />
+    <Compile Include="..\GitHubCompanion.Hook\HookEventParser.cs" Link="HookEventParser.cs" />
+  </ItemGroup>
+</Project>
