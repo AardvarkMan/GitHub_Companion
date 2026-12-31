@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\CodeCat.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\CodeCat.ico" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.16" />
+    <ProjectReference Include="..\GitHubCompanion.Hook\GitHubCompanion.Hook.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="ResolveHookFiles">
+    <MSBuild Projects="..\GitHubCompanion.Hook\GitHubCompanion.Hook.csproj" Targets="GetTargetPath">
+      <Output TaskParameter="TargetOutputs" ItemName="HookTarget" />
+    </MSBuild>
+    <PropertyGroup>
+      <HookOutputDirectory>@(HookTarget->'%(RootDir)%(Directory)')</HookOutputDirectory>
+    </PropertyGroup>
+    <ItemGroup>
+      <HookFiles Include="$(HookOutputDirectory)GitHubCompanion.Hook.exe;$(HookOutputDirectory)GitHubCompanion.Hook.dll;$(HookOutputDirectory)GitHubCompanion.Hook.deps.json;$(HookOutputDirectory)GitHubCompanion.Hook.runtimeconfig.json" />
+    </ItemGroup>
+    <Error Condition="'@(HookFiles)' == ''" Text="The Companion hook build output is missing." />
+  </Target>
+  <Target Name="CopyHook" AfterTargets="Build" DependsOnTargets="ResolveHookFiles">
+    <Copy SourceFiles="@(HookFiles)" DestinationFolder="$(OutDir)" />
+  </Target>
+  <Target Name="CopyHookToPublish" AfterTargets="Publish" DependsOnTargets="ResolveHookFiles">
+    <Copy SourceFiles="@(HookFiles)" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>

@@ -1,0 +1,47 @@
+GitHub Companion: Windows x64 package
+
+This is an experimental, unsigned package for supported Windows x64 systems.
+Windows 10 support is limited to supported LTSC/Enterprise editions; see
+https://learn.microsoft.com/dotnet/core/install/windows for Microsoft's list.
+Windows may show an unknown-publisher or SmartScreen
+warning. Verify the source and SHA-256 checksum through a trusted channel
+before deciding whether to run it. Do not run a package you do not trust.
+No administrator rights or separately installed .NET runtime are required.
+The bundled runtime's license and third-party notices are included.
+
+This build includes the .NET 10 LTS runtime. Its support ends November 14,
+2028. The runtime is bundled, so rebuild and reinstall with current supported
+security patches; updating system .NET does not update this copy. See
+https://dotnet.microsoft.com/platform/support/policy
+
+1. Extract the entire ZIP into a folder, not directly into Program Files.
+2. Double-click Install.cmd. It installs only for your Windows user into
+   %LOCALAPPDATA%\Programs\GitHubCompanion and creates a Start menu shortcut.
+   Close the app first if updating. The installer does not launch the app.
+   An update at the same path retains the hook helper's path and does not
+   rewrite hook registrations. Check Enablement after updating; a hook
+   registered to an older location may need a user-confirmed update.
+   The updater removes unchanged obsolete files from a previous manifest;
+   modified and unrecognized files are preserved.
+3. Open GitHub Companion from the Start menu. Configure CYD Wi-Fi and pairing
+   in Setup only when ready, then explicitly enable the desired hooks in
+   Enablement. Existing hooks and credentials are not copied from the build
+   machine. The app creates its own Windows-user pairing token and local
+   certificate on first launch. Changing PCs requires provisioning the CYD
+   again for the new PC. Review the project README for security and
+   monitoring-coverage limitations.
+
+Install.cmd runs the included script with a process-local PowerShell
+execution-policy bypass. It does not change the system execution policy.
+Keep this extracted folder for uninstall or download the same package again.
+
+To uninstall: first use Enablement to remove this Companion's personal and
+repository hooks (repositories must be handled individually), then exit the
+app using its tray icon. Double-click Uninstall.cmd and confirm. Alternatively
+run the installed Uninstall-GitHubCompanion.ps1 with PowerShell. Only unchanged
+manifest-listed app files and the matching Start menu shortcut are removed.
+Modified or unrecognized files are preserved and reported. Pairing data,
+certificates, hooks and device Wi-Fi settings are not automatically removed.
+If an older source installation has no manifest, update it first or inspect
+and remove its installation folder manually. Updating a legacy installation
+replaces matching app filenames, but leaves unrelated files and user data.
